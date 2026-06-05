@@ -9,6 +9,7 @@ from score import Score
 
 # pygame ------------------------------------------------------
 pygame.init()
+pygame.mixer.init()
 screen = pygame.display.set_mode((600, 800))
 clock = pygame.time.Clock()
 delta_time = 0.1
@@ -16,6 +17,7 @@ running = True
 game_over = False #this is to keep the game running while preventing actions
 
 # space invaders ------------------------------------------------------
+score = Score()
 player = Player()
 
 enemies = Enemies()
@@ -29,7 +31,7 @@ for _enemy_row in range(3):
         enemies.children.append(enemy)
         enemy_x += 63 #increment x by the total enemy width + a buffer of 15
 
-font = pygame.font.SysFont("serif", 20)
+
 score = Score()
 
 
@@ -42,6 +44,7 @@ while running:
         elif event.type == pygame.KEYDOWN and not game_over:
             if event.key == pygame.K_SPACE:
                 player.shoot()
+                score.shoot_sound.play()
             elif event.key == pygame.K_a:
                 player.move_left(delta_time)
             elif event.key == pygame.K_d:
@@ -73,6 +76,8 @@ while running:
             if collision:
                 enemies.children.remove(enemy)
                 player.shots.remove(shot)
+                score.score += 10
+                score.death_sound.play()
 
     for enemy in enemies.children:
         for shot in enemy.shots:
@@ -90,6 +95,7 @@ while running:
                 # if the player is dead, game_over
                 if player.lives == 0:
                     game_over = True
+                    score.death_sound.play()
 
     # if there are no enemies, game_over
     if not enemies.children:
@@ -131,16 +137,26 @@ while running:
     enemies.tally_shots()
     if enemies.shots < 3 and not game_over and enemies.children:
         closest_enemy.shoot() #shoot as close to the player as possible
+        score.shoot_sound.play()
     elif enemies.shots < 6  and not game_over and enemies.children:
         random_enemy = random.choice(enemies.children)
         random_enemy.shoot() #random shooting to balance firing
+        score.shoot_sound.play()
+
+    # display score tab
+    score.get_score_text()
+    x = 590 - score.score_text.get_width()
+    screen.blit(score.score_text, (x, score.y))
+    lives_text = score.get_lives_text(player.lives)
+    screen.blit(lives_text, (10, score.y))
 
     # if the game is over, display this text
     if game_over:
-        game_over_text = font.render("GAME OVER", True, (127, 127, 127))
-        x = 300 - game_over_text.get_width() / 2
-        y = 400 - game_over_text.get_height() / 2
-        screen.blit(game_over_text, (x, y))
+        x = 300 - score.game_over_text.get_width() / 2
+        y = 400 - score.game_over_text.get_height() / 2
+        screen.blit(score.game_over_text, (x, y))
+        score.game_over_sound.play()
+        pygame.mixer.stop()
 
 
     # screen maintenance ------------------------------------------------------
@@ -150,7 +166,5 @@ while running:
 
 pygame.quit()
 
-#todo: make score class
-#todo: implement score class
 #todo: add sounds
 
