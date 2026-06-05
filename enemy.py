@@ -8,7 +8,7 @@ class Enemy(pygame.sprite.Sprite):
         self.x = xy[0]
         self.y = xy[1]
         self.status = 'alive'
-        self.speed = 200
+        self.speed = 250
 
         self.img = pygame.image.load("assets/enemy_image.png").convert()
         self.hitbox = pygame.Rect(self.x, self.y, self.img.get_width(), self.img.get_height())

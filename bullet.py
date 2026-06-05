@@ -6,7 +6,7 @@ class Bullet(pygame.sprite.Sprite):
         super().__init__()
         self.x = xy[0]
         self.y = xy[1]
-        self.speed = 300
+        self.speed = 250
 
         self.img = pygame.image.load("assets/shot_image.png").convert()
         self.hitbox = pygame.Rect(self.x, self.y, self.img.get_width(), self.img.get_height())

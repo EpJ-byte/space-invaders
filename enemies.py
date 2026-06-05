@@ -5,7 +5,7 @@ class Enemies:
     def __init__(self):
         self.children = []
         self.moving_right = False
-        self.speed = 250
+        self.speed = 175
         self.shots = 0
 
     def tally_shots(self):

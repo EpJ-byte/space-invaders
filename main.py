@@ -103,7 +103,7 @@ while running:
 
     # determine the enemies speed
     num_dead_enemies = 18 - len(enemies.children)
-    new_speed = num_dead_enemies * 30 + 250
+    new_speed = num_dead_enemies * 20 + 175
     enemies.speed = new_speed
     if enemies.speed >= 420: #cap the enemy speed
         enemies.speed = 420
@@ -166,5 +166,4 @@ while running:
 
 pygame.quit()
 
-#todo: add sounds
 
