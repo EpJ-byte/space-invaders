@@ -7,7 +7,7 @@ class Player(pygame.sprite.Sprite):
         super().__init__()
         self.x = 300
         self.y = 700
-        self.speed = 300
+        self.speed = 450
         self.lives = 3
 
         self.img = pygame.image.load("assets/player_image.png").convert()
@@ -27,7 +27,7 @@ class Player(pygame.sprite.Sprite):
         self.x -= speed
 
     def move_right(self, delta):
-        if self.x >= 600:
+        if self.x >= 568:
             return
         speed = self.speed * delta
         self.x += speed
